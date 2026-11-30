@@ -1,0 +1,10 @@
+export const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const icon=n=>`<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#${n}"/></svg>`;
+export const btn=(action,text,ic='',cls='')=>`<button class="${cls}" data-action="${esc(action)}" aria-label="${esc(text)}" title="${esc(text)}">${ic?icon(ic):''}<span>${esc(text)}</span></button>`;
+export const field=(name,title,value='',type='text',attrs='')=>`<label>${esc(title)}<input name="${name}" type="${type}" value="${esc(value)}" ${attrs}></label>`;
+export const select=(name,title,items,value)=>`<label>${esc(title)}<select name="${name}">${items.map(([v,t])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+export const empty=(text,ic='leaf')=>`<div class="empty">${icon(ic)}<span>${esc(text)}</span></div>`;
+export const title=(name,sub,actions='')=>`<div class="page-title"><div><h1>${esc(name)}</h1><p>${esc(sub)}</p></div>${actions}</div>`;
+export const initials=s=>s.avatarImage && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(s.avatarImage)?`<img src="${s.avatarImage}" alt="">`:esc(s.avatar||s.name.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase());
+export const pretty=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'});
+export const tag=(i,t)=>`<span class="eyebrow">${icon(i)}${esc(t)}</span>`;

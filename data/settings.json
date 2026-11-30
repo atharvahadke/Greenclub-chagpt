@@ -1,0 +1,11 @@
+{
+  "clubName": "Green Club",
+  "activityName": "Mobile Fasting",
+  "electricityRate": 5,
+  "currency": "INR",
+  "timezone": "Asia/Kolkata",
+  "defaultChargingEfficiency": 0.85,
+  "defaultBatteryDrainPerHourPercent": 10,
+  "calculationMode": "estimated",
+  "defaultTheme": "dark"
+}
